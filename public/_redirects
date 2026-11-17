@@ -1,0 +1,21 @@
+# Old static-site URLs -> new routes
+/index.html                 /                       301
+/why-choose-us.html         /why-choose-us/         301
+/construction-updates.html  /construction-updates/  301
+
+# Rob Mehta (RMP) campaign page. Query strings (UTMs, ?agent=, ?channel=) are preserved.
+/walkers-landing/rmp        /rmp/                   301
+/walkers-landing/rmp/       /rmp/                   301
+/walkers-landing/RMP        /rmp/                   301
+/RMP                        /rmp/                   301
+
+# Old asset paths used in emails / social posts
+/austplan-logo.png                                   /images/logos/austplan-logo.png      301
+/construction-timelapse.mp4                          /videos/construction-timelapse.mp4   301
+/walkers-landing-video-walkthrough-2.mp4             /videos/virtual-walkthrough.mp4      301
+/construction-updates/videos/*                       /videos/updates/:splat               301
+/Walkers%20Landing%20Landing%20Page/images/POV/hero-bg.jpg   /images/pov/hero-bg.jpg      301
+
+# Terms page folded into the Disclaimer (matches Austplan's legal page set)
+/terms                      /disclaimer/            301
+/terms/                     /disclaimer/            301

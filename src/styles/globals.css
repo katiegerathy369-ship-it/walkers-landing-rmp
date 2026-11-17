@@ -1,0 +1,45 @@
+/* ============================================
+   GLOBAL BASE (shared by every page)
+   Page-specific styles live in styles/pages/*.css and are scoped to .pg-<page>.
+============================================ */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; font-size: 16px; }
+body { font-family: var(--font-open-sans), 'Open Sans', sans-serif; color: #3C3C3C; background: #fff; overflow-x: clip; top: 0 !important; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+
+/* ============================================
+   GOOGLE TRANSLATE + LANGUAGE SWITCHER
+============================================ */
+#google_translate_element {
+  position: absolute !important; top: -9999px !important; left: -9999px !important;
+  height: 0 !important; overflow: hidden !important;
+}
+.goog-te-banner-frame.skiptranslate { display: none !important; }
+.skiptranslate:not(#google_translate_element) { display: none !important; }
+
+.lang-switcher-wrap {
+  position: fixed; bottom: 24px; right: 24px; z-index: 9999; background: #fff;
+  padding: 12px 16px; border-radius: 8px; box-shadow: 0 4px 16px rgba(0,0,0,0.15);
+}
+.lang-switcher-inner { display: flex; gap: 10px; align-items: center; }
+.lang-switcher-label { font-size: 13px; color: #3C3C3C; font-weight: 600; margin-right: 6px; }
+.language-btn {
+  padding: 8px 16px; border: 2px solid #E8E8E8; border-radius: 4px; background: #fff; cursor: pointer;
+  font-size: 14px; font-weight: 600; color: #3C3C3C; transition: all 0.2s ease; font-family: inherit;
+}
+.language-btn:hover { border-color: #C4A77D; background: #FFF9F0; }
+.language-btn.active { border-color: #2C4C6B; background: #2C4C6B; color: #fff; }
+
+@media (max-width: 768px) {
+  .footer-legal { padding-bottom: 100px !important; }
+}
+@media (max-width: 540px) {
+  .lang-switcher-wrap { bottom: 12px; right: 12px; left: 12px; padding: 8px 10px; }
+  .lang-switcher-inner { flex-wrap: wrap; justify-content: center; gap: 6px; }
+  .lang-switcher-label { width: 100%; text-align: center; margin-right: 0; margin-bottom: 2px; font-size: 12px; }
+  .language-btn { padding: 6px 10px; font-size: 12px; flex: 1; min-width: 0; }
+}
+/* The RMP campaign page has its own sticky mobile CTA, so the switcher sits above it */
+@media (max-width: 640px) {
+  body:has(.pg-rmp) .lang-switcher-wrap { bottom: 84px; }
+}

@@ -1,0 +1,11 @@
+node_modules
+.next
+out
+*.tsbuildinfo
+next-env.d.ts
+.DS_Store
+
+# Large videos are not in the repo (over GitHub size limits). See HANDOVER.md
+public/videos/construction-timelapse.mp4
+public/videos/virtual-walkthrough.mp4
+.env*.local
